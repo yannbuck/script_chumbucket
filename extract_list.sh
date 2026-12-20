@@ -1,5 +1,6 @@
 #!/bin/bash
 # command: extract_list.sh list.txt source_dir target_dir
+# short, no error reporting
 
 list=$1; src=$2; dst=$3
 mkdir -p "$dst"
