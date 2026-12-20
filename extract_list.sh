@@ -1,10 +1,10 @@
 #!/bin/bash
 # copy every file in source_dir whose name starts with an ID from list.txt into dest_dir
+# same as pull_seq.sh w/ reporting
 # command: extract_list.sh list.txt source_dir dest_dir
 
 list=$1; src=$2; dst=$3
 
-# what this run uses
 echo "ID list: $list"
 echo "source: $src"
 echo "destination: $dst"
@@ -30,8 +30,9 @@ while read -r id; do
   fi
 
   # copy all files starting with this ID
+  # if find "$src" -maxdepth 1 -name "${id}*" -exec cp {} "$dst" \; ; then
   # -exec cp {} "$dst" \; = run cp once per matching file, {} stands for the file name
-  if find "$src" -maxdepth 1 -name "${id}*" -exec cp {} "$dst" \; ; then
+  if find "$src" -maxdepth 1 -name "${id}*" -exec cp {} "$dst" + ; then
     echo "copied: $id ✅"
     found=$((found+1))
   else
